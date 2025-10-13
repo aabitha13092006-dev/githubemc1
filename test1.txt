@@ -1,1 +1,128 @@
-creates test1.txt file
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Age Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      max-width: 350px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      text-align: left;
+      color: #555;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="date"]:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #222;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Age Calculator</h2>
+    <form id="ageForm">
+      <label for="dob">Select your Date of Birth:</label>
+      <input type="date" id="dob" name="dob" max="" required />
+      <button type="submit">Calculate Age</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // Set max date to today so future dates cannot be selected
+    const dobInput = document.getElementById('dob');
+    dobInput.max = new Date().toISOString().split('T')[0];
+
+    document.getElementById('ageForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const dobValue = dobInput.value;
+      if (!dobValue) {
+        document.getElementById('result').textContent = 'Please select your date of birth.';
+        return;
+      }
+
+      const today = new Date();
+      const birthDate = new Date(dobValue);
+
+      if (birthDate > today) {
+        document.getElementById('result').textContent = 'Date of birth cannot be in the future.';
+        return;
+      }
+
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      const dayDiff = today.getDate() - birthDate.getDate();
+
+      // Adjust age if birthday hasn't occurred this year yet
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+
+      document.getElementById('result').textContent = `Your age is ${age} year${age !== 1 ? 's' : ''}.`;
+    });
+  </script>
+</body>
+</html>
